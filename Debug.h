@@ -60,6 +60,8 @@ History:
                   and to prevent unintended association with 'else' blocks.
   CJB: 17-May-26: Changed variable name 's' to avoid shadowed variable
                   declaration warnings when assert() is used.
+  CJB: 31-Dec-26: Preserve the compact assertion implementation when
+                  compiling simulator-backed tests.
 */
 
 #ifndef Debug_h
@@ -98,6 +100,7 @@ History:
 #endif
 #endif
 
+#ifndef CBUTIL_SDCC_ASSERT_H
 /* The standard C library's implementation of assert() doesn't print
    anything useful upon assertion failure in Wimp tasks. */
 #undef assert
@@ -132,6 +135,7 @@ do \
 while(0)
 #endif /* (__STDC_VERSION__ >= 199901) */
 #endif /* NDEBUG */
+#endif /* CBUTIL_SDCC_ASSERT_H */
 
 typedef enum
 {
